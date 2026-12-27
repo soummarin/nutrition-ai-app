@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797519358561,
+      "tag": "0000_meal_corrections_feedback",
+      "breakpoints": true
+    }
+  ]
+}
