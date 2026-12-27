@@ -1,0 +1,2 @@
+# Ignore Python vision microservice (deployed separately with Docker)
+/vision_service/
