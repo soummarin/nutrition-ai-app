@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_authenticated/
+
+Sitemap: https://nutri-mind-ai-86-q66y.vercel.app/sitemap.xml
