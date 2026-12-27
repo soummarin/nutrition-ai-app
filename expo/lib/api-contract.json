@@ -1,0 +1,792 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "analyzeMealPhoto",
+      "method": "POST",
+      "path": "/api/public/analyze",
+      "file": "src/routes/api/public/analyze.ts",
+      "summary": "Estimates the foods, calories and macros in one meal photo. Counts against the daily AI limit.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "imageBase64": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 900000
+          },
+          "mimeType": {
+            "type": "string",
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ]
+          }
+        },
+        "required": [
+          "imageBase64",
+          "mimeType"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kcal": {
+            "type": "number"
+          },
+          "proteinG": {
+            "type": "number"
+          },
+          "carbsG": {
+            "type": "number"
+          },
+          "fatG": {
+            "type": "number"
+          },
+          "healthScore": {
+            "type": "number"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "grams": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5000
+                },
+                "kcal": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "proteinG": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "carbsG": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "fatG": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              },
+              "required": [
+                "name",
+                "grams",
+                "kcal",
+                "proteinG",
+                "carbsG",
+                "fatG"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "name",
+          "kcal",
+          "proteinG",
+          "carbsG",
+          "fatG",
+          "healthScore",
+          "warnings",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "askCoach",
+      "method": "POST",
+      "path": "/api/public/coach",
+      "file": "src/routes/api/public/coach.ts",
+      "summary": "Answers the latest message of a coach conversation. Counts against the daily AI limit.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "messages": {
+            "minItems": 1,
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "assistant"
+                  ]
+                },
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4000
+                }
+              },
+              "required": [
+                "role",
+                "content"
+              ]
+            }
+          }
+        },
+        "required": [
+          "messages"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reply"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createMeal",
+      "method": "POST",
+      "path": "/api/public/meals",
+      "file": "src/routes/api/public/meals.ts",
+      "summary": "Logs one meal for the caller, eaten at `eatenAt` or now.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "kcal": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 20000
+          },
+          "proteinG": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "carbsG": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "fatG": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2000
+          },
+          "healthScore": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "eatenAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "items": {
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "grams": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5000
+                },
+                "kcal": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "proteinG": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "carbsG": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "fatG": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              },
+              "required": [
+                "name",
+                "grams",
+                "kcal",
+                "proteinG",
+                "carbsG",
+                "fatG"
+              ]
+            }
+          }
+        },
+        "required": [
+          "name",
+          "kcal",
+          "proteinG",
+          "carbsG",
+          "fatG"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "eatenAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kcal": {
+            "type": "number"
+          },
+          "proteinG": {
+            "type": "number"
+          },
+          "carbsG": {
+            "type": "number"
+          },
+          "fatG": {
+            "type": "number"
+          },
+          "healthScore": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "eatenAt",
+          "name",
+          "kcal",
+          "proteinG",
+          "carbsG",
+          "fatG",
+          "healthScore"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteAccount",
+      "method": "DELETE",
+      "path": "/api/public/account",
+      "file": "src/routes/api/public/account.ts",
+      "summary": "Deletes the caller's account with their meals, goals, recipes and meal photos. Cannot be undone.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteMeal",
+      "method": "DELETE",
+      "path": "/api/public/meals",
+      "file": "src/routes/api/public/meals.ts",
+      "summary": "Deletes one of the caller's meals and its photo.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getProfile",
+      "method": "GET",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "summary": "The caller's name, goals and daily targets; goals and targets are null until they set them.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "targets": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kcal": {
+                    "type": "number"
+                  },
+                  "proteinG": {
+                    "type": "number"
+                  },
+                  "carbsG": {
+                    "type": "number"
+                  },
+                  "fatG": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "kcal",
+                  "proteinG",
+                  "carbsG",
+                  "fatG"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "goals": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "sex": {
+                    "type": "string",
+                    "enum": [
+                      "male",
+                      "female",
+                      "other"
+                    ]
+                  },
+                  "age": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 120
+                  },
+                  "heightCm": {
+                    "type": "number",
+                    "minimum": 80,
+                    "maximum": 260
+                  },
+                  "weightKg": {
+                    "type": "number",
+                    "minimum": 25,
+                    "maximum": 400
+                  },
+                  "activityLevel": {
+                    "type": "string",
+                    "enum": [
+                      "sedentary",
+                      "light",
+                      "moderate",
+                      "active",
+                      "very_active"
+                    ]
+                  },
+                  "goal": {
+                    "type": "string",
+                    "enum": [
+                      "lose",
+                      "maintain",
+                      "gain",
+                      "recomp"
+                    ]
+                  }
+                },
+                "required": [
+                  "sex",
+                  "age",
+                  "heightCm",
+                  "weightKg",
+                  "activityLevel",
+                  "goal"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "displayName",
+          "targets",
+          "goals"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMeals",
+      "method": "GET",
+      "path": "/api/public/meals",
+      "file": "src/routes/api/public/meals.ts",
+      "summary": "The caller's meals eaten at or after `from` and before `to`, newest first.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "from"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "meals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "eatenAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "kcal": {
+                  "type": "number"
+                },
+                "proteinG": {
+                  "type": "number"
+                },
+                "carbsG": {
+                  "type": "number"
+                },
+                "fatG": {
+                  "type": "number"
+                },
+                "healthScore": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "eatenAt",
+                "name",
+                "kcal",
+                "proteinG",
+                "carbsG",
+                "fatG",
+                "healthScore"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "meals"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveGoals",
+      "method": "PUT",
+      "path": "/api/public/profile",
+      "file": "src/routes/api/public/profile.ts",
+      "summary": "Saves the caller's measurements and goal, and recomputes their daily targets.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sex": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female",
+              "other"
+            ]
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 120
+          },
+          "heightCm": {
+            "type": "number",
+            "minimum": 80,
+            "maximum": 260
+          },
+          "weightKg": {
+            "type": "number",
+            "minimum": 25,
+            "maximum": 400
+          },
+          "activityLevel": {
+            "type": "string",
+            "enum": [
+              "sedentary",
+              "light",
+              "moderate",
+              "active",
+              "very_active"
+            ]
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "lose",
+              "maintain",
+              "gain",
+              "recomp"
+            ]
+          }
+        },
+        "required": [
+          "sex",
+          "age",
+          "heightCm",
+          "weightKg",
+          "activityLevel",
+          "goal"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "targets": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kcal": {
+                    "type": "number"
+                  },
+                  "proteinG": {
+                    "type": "number"
+                  },
+                  "carbsG": {
+                    "type": "number"
+                  },
+                  "fatG": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "kcal",
+                  "proteinG",
+                  "carbsG",
+                  "fatG"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "goals": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "sex": {
+                    "type": "string",
+                    "enum": [
+                      "male",
+                      "female",
+                      "other"
+                    ]
+                  },
+                  "age": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 120
+                  },
+                  "heightCm": {
+                    "type": "number",
+                    "minimum": 80,
+                    "maximum": 260
+                  },
+                  "weightKg": {
+                    "type": "number",
+                    "minimum": 25,
+                    "maximum": 400
+                  },
+                  "activityLevel": {
+                    "type": "string",
+                    "enum": [
+                      "sedentary",
+                      "light",
+                      "moderate",
+                      "active",
+                      "very_active"
+                    ]
+                  },
+                  "goal": {
+                    "type": "string",
+                    "enum": [
+                      "lose",
+                      "maintain",
+                      "gain",
+                      "recomp"
+                    ]
+                  }
+                },
+                "required": [
+                  "sex",
+                  "age",
+                  "heightCm",
+                  "weightKg",
+                  "activityLevel",
+                  "goal"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "displayName",
+          "targets",
+          "goals"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/api-version.ts": "sha256:0a0fab00ce4a1261053f0c76e0b6f4ecfb928090b4dac8193e9c2c94a754740e",
+    "src/integrations/supabase/env.ts": "sha256:c6ac2d2d59469d12dba1e16988962c3829aa472286966551305af11002d1f26c",
+    "src/lib/account.server.ts": "sha256:a7e8f99b81dec9bc2c7d81e43ed8a4e76ecbb15ec566e7e2f38bbaf88010fdf3",
+    "src/lib/api-auth.server.ts": "sha256:202c0ae632ce24200cb91c8d91178f2c9c998bc1dda6143ae3407f32f0e8137a",
+    "src/lib/api-route.ts": "sha256:199ee924f6a3bdcae3531000822ae97200e5fc56e5aa13b60c69d0170c9b1980",
+    "src/lib/api-schemas/meal.ts": "sha256:7524a1b498b433e134c2f57d5be1a8898803cf54e7107a7c4e44c1e234e51b0a",
+    "src/lib/coach.server.ts": "sha256:0eeb4d8a36ba167c92ff823775f18ef3825a5fe346d04eb63a3a56c2c44fe887",
+    "src/lib/meals.server.ts": "sha256:ee564b63fc0badb63f551d3da3b240afb100c36e49b192b17770037e19a585f5",
+    "src/lib/profile.server.ts": "sha256:d955eaea56ca321aceff157a1e874e57c39dc0d905d76f0ab4657413e293c278",
+    "src/lib/vision.server.ts": "sha256:f4a378124e7ca89fd1dbcfa7cedb006772e36b7418cd13767c35928103dc985e",
+    "src/routes/api/public/account.ts": "sha256:94292267518bb5807a070a87bc38951394889836d708de21198ac3796d903c42",
+    "src/routes/api/public/analyze.ts": "sha256:c57a2a4df4d2d5235bfa9bc1540b67e7a1c4e0985aece72228f98465f123f27b",
+    "src/routes/api/public/coach.ts": "sha256:991284e55e213d3886ff579f4f0bc3c3ef5c00fefeda5b23b9097a23eec41232",
+    "src/routes/api/public/meals.ts": "sha256:5e0107c9bef8b2240aa74a34c9579c0e49ede400edaa2e1279702e3ac1a9f818",
+    "src/routes/api/public/profile.ts": "sha256:d9eb013e51f2ab920fd38b59b981e9445065000827821c10e5e355fbb0221ff3",
+    "src/routes/api/public/version.ts": "sha256:9aea6c2ba14f033a7d40478d610ffbb0453d4bb97299ee3a949d16157e438065"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "NutriMind AI",
+    "slug": "pbd030f3b3c25469e91e5d20e6cc0bfc7",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "pbd030f3b3c25469e91e5d20e6cc0bfc7",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "requireFullScreen": true,
+      "bundleIdentifier": "app.nutrimindai.jnmm9p"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "./plugins/android-min-sdk",
+      "expo-router",
+      "expo-asset",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-image",
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "NutriMind uses the camera to photograph your meal and estimate its calories and macros.",
+          "photosPermission": "NutriMind reads the meal photo you choose to estimate its calories and macros.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "android": {
+      "package": "app.nutrimindai.jnmm9p"
+    }
+  }
+}
