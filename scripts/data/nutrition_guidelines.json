@@ -1,0 +1,130 @@
+[
+  {
+    "id": "usda-amdr-macronutrients",
+    "title": "Acceptable Macronutrient Distribution Ranges (AMDR)",
+    "source": "USDA Dietary Guidelines for Americans 2020-2025",
+    "url": "https://www.dietaryguidelines.gov/resources/2020-2025-dietary-guidelines-online-materials",
+    "category": "macronutrients",
+    "content": "For healthy adults, the Institute of Medicine and USDA establish the following Acceptable Macronutrient Distribution Ranges (AMDR): Carbohydrates: 45% to 65% of total daily calories. Protein: 10% to 35% of total daily calories. Fat: 20% to 35% of total daily calories. Saturated fatty acids should comprise less than 10% of total calories starting at age 2 by replacing them with polyunsaturated and monounsaturated fatty acids. Dietary cholesterol intake should be as low as possible while consuming a nutritionally adequate diet."
+  },
+  {
+    "id": "usda-fiber-targets",
+    "title": "Dietary Fiber Recommendations for Adults",
+    "source": "USDA Dietary Guidelines for Americans 2020-2025",
+    "url": "https://www.dietaryguidelines.gov/resources/2020-2025-dietary-guidelines-online-materials",
+    "category": "macronutrients",
+    "content": "Adequate Intake (AI) for dietary fiber is set at 14 grams per 1,000 calories consumed. For adult men aged 19 to 50, this equates to approximately 38 grams per day (30 grams per day for men over 50). For adult women aged 19 to 50, the target is 25 grams per day (21 grams per day for women over 50). Dietary fiber promotes digestive health, improves glycemic control by slowing gastric emptying, and supports healthy LDL cholesterol levels."
+  },
+  {
+    "id": "usda-sodium-added-sugars",
+    "title": "Sodium and Added Sugar Limits",
+    "source": "USDA Dietary Guidelines for Americans 2020-2025",
+    "url": "https://www.dietaryguidelines.gov/resources/2020-2025-dietary-guidelines-online-materials",
+    "category": "safety_limits",
+    "content": "Sodium intake should be limited to less than 2,300 milligrams per day for individuals 14 years and older (equivalent to approximately 1 teaspoon of table salt). Further reduction to 1,500 mg per day can benefit individuals with hypertension or prehypertension. Added sugars should be limited to less than 10% of total calories per day. Naturally occurring sugars in whole fruit and plain dairy products are not classified as added sugars."
+  },
+  {
+    "id": "who-healthy-diet-core",
+    "title": "WHO Healthy Diet Core Principles",
+    "source": "World Health Organization (WHO) Fact Sheet No. 394",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+    "category": "dietary_patterns",
+    "content": "A healthy adult diet requires consuming at least 400 grams (approx 5 portions) of fruits and vegetables daily, excluding potatoes, sweet potatoes, cassava and other starchy roots. Less than 10% of total energy intake should come from free sugars, with a further reduction to below 5% providing additional health benefits. Less than 30% of total energy should come from fats, prioritizing unsaturated fats found in fish, avocado, nuts, and vegetable oils over saturated and industrial trans fats. Salt intake must remain under 5 grams per day (equivalent to under 2 grams of sodium)."
+  },
+  {
+    "id": "issn-protein-exercise",
+    "title": "Protein Requirements for Active Individuals and Athletes",
+    "source": "International Society of Sports Nutrition (ISSN) Position Stand",
+    "url": "https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0177-8",
+    "category": "sports_nutrition",
+    "content": "For building and maintaining muscle mass through an adaptation to exercise training, an overall daily protein intake in the range of 1.4 to 2.0 grams per kilogram of body weight per day (g/kg/d) is sufficient for most exercising individuals. Higher protein intakes (2.3 to 3.1 g/kg/d of fat-free mass) may be needed for resistance-trained individuals during hypocaloric periods to maximize retention of lean mass. Doses of 0.25 to 0.40 g of protein per kg of body weight per meal, or 20 to 40 grams of high-quality protein containing 2 to 3 grams of leucine, stimulate muscle protein synthesis optimally."
+  },
+  {
+    "id": "issn-protein-timing-distribution",
+    "title": "Protein Distribution and Meal Timing",
+    "source": "International Society of Sports Nutrition (ISSN) Position Stand",
+    "url": "https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0177-8",
+    "category": "sports_nutrition",
+    "content": "Distributing protein doses evenly throughout the day every 3 to 4 hours is superior for stimulating muscle protein synthesis compared to skewed patterns where the majority is consumed in a single evening meal. Consuming a 30 to 40 gram dose of casein or slow-digesting protein approximately 30 minutes before sleep increases overnight muscle protein synthesis and metabolic rate without impeding morning lipolysis."
+  },
+  {
+    "id": "issn-creatine-supplementation",
+    "title": "Creatine Monohydrate Supplementation Protocol and Safety",
+    "source": "International Society of Sports Nutrition (ISSN) Position Stand",
+    "url": "https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0173-z",
+    "category": "sports_nutrition",
+    "content": "Creatine monohydrate is the most effective ergogenic nutritional supplement currently available to athletes in terms of increasing high-intensity exercise capacity and lean body mass during training. The fastest method of increasing muscle creatine stores is a loading protocol of 0.3 g/kg/day (approximately 20 g/day split into 4 doses) for 5 to 7 days, followed by a maintenance dose of 3 to 5 grams per day. Alternatively, consuming 3 to 5 grams per day continuously saturates muscle stores within 3 to 4 weeks. No scientifically validated adverse health effects have been reported in healthy individuals with proper hydration."
+  },
+  {
+    "id": "harvard-healthy-eating-plate",
+    "title": "The Healthy Eating Plate Model",
+    "source": "Harvard T.H. Chan School of Public Health",
+    "url": "https://www.hsph.harvard.edu/nutritionsource/healthy-eating-plate/",
+    "category": "dietary_patterns",
+    "content": "The Harvard Healthy Eating Plate recommends: Half the plate should be vegetables and fruits (striving for color and variety, excluding potatoes which create blood sugar spikes). One quarter of the plate should consist of whole grains (intact whole wheat, barley, quinoa, oats, brown rice). One quarter should consist of healthy protein sources (fish, poultry, beans, nuts, limiting red meat and avoiding processed meats). Use healthy plant oils (olive, canola, soybean, sunflower, peanut) in moderation, avoiding partially hydrogenated oils containing trans fats."
+  },
+  {
+    "id": "harvard-carbohydrates-glycemic-impact",
+    "title": "Carbohydrate Quality, Glycemic Index and Glycemic Load",
+    "source": "Harvard T.H. Chan School of Public Health",
+    "url": "https://www.hsph.harvard.edu/nutritionsource/carbohydrates/",
+    "category": "macronutrients",
+    "content": "The quality of carbohydrate is significantly more predictive of metabolic health and cardiovascular risk than total carbohydrate quantity. Refined grains, sugars, and starch-heavy foods with high Glycemic Index (GI > 70) cause rapid spikes in postprandial blood glucose and insulin followed by rapid drops that trigger rebound hunger. High-fiber whole grains, legumes, and non-starchy vegetables provide low Glycemic Load (GL < 10 per serving), leading to sustained glucose release, higher satiety hormone GLP-1 expression, and improved insulin sensitivity."
+  },
+  {
+    "id": "harvard-dietary-fats-health",
+    "title": "Dietary Fats: Unsaturated vs Saturated and Trans Fats",
+    "source": "Harvard T.H. Chan School of Public Health",
+    "url": "https://www.hsph.harvard.edu/nutritionsource/what-should-you-eat/fats-and-cholesterol/",
+    "category": "macronutrients",
+    "content": "Fats are essential for cellular membrane integrity, nerve transmission, and fat-soluble vitamin absorption (vitamins A, D, E, K). Replacing saturated fats with polyunsaturated fats (PUFAs) and monounsaturated fats (MUFAs) reduces cardiovascular disease incidence. Primary sources of MUFAs include extra virgin olive oil, avocados, and almonds. PUFAs include essential omega-3 (alpha-linolenic acid, EPA, DHA) found in fatty cold-water fish and walnuts, and omega-6 (linoleic acid) found in seeds and nuts. Artificial trans fats from partially hydrogenated oils increase LDL and decrease HDL and should be zero."
+  },
+  {
+    "id": "efsa-hydration-water",
+    "title": "Daily Water and Hydration Reference Values",
+    "source": "European Food Safety Authority (EFSA) Scientific Opinion on Dietary Reference Values for Water",
+    "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1459",
+    "category": "hydration",
+    "content": "EFSA establishes adequate daily total water intake (from beverages plus moisture in food) of 2.0 liters per day for adult women and 2.5 liters per day for adult men under moderate environmental temperatures and physical activity levels. Food typically contributes approximately 20% of total water intake, while beverages contribute 80% (meaning approximately 1.6L and 2.0L from direct drinking liquids). Additional fluid is required during prolonged physical activity, elevated ambient temperature, and high-altitude conditions."
+  },
+  {
+    "id": "efsa-iron-bioavailability",
+    "title": "Iron Bioavailability: Heme vs Non-Heme and Absorption Modulators",
+    "source": "European Food Safety Authority (EFSA) NDA Panel",
+    "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4254",
+    "category": "micronutrients",
+    "content": "Dietary iron exists in two primary forms: heme iron (found in meat, poultry, and fish, with 15% to 35% bioavailability) and non-heme iron (found in plants, fortified grains, and dairy, with 2% to 20% bioavailability). Co-ingesting ascorbic acid (vitamin C) significantly enhances non-heme iron absorption by reducing ferric iron to more soluble ferrous iron. Conversely, phytates in unsoaked legumes/grains, polyphenols and tannins in tea and coffee, and high doses of supplemental calcium inhibit non-heme iron absorption when consumed in the same meal."
+  },
+  {
+    "id": "efsa-vitamin-d-calcium",
+    "title": "Calcium and Vitamin D Synergistic Reference Values",
+    "source": "European Food Safety Authority (EFSA) Dietary Reference Values",
+    "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4547",
+    "category": "micronutrients",
+    "content": "The population reference intake (PRI) for calcium is 950 mg to 1,000 mg per day for healthy adults. Vitamin D is essential for active intestinal calcium absorption via calbindin synthesis. The adequate intake for vitamin D is 15 mcg/day (600 IU/day) in the absence of cutaneous synthesis from sunlight. Inadequate vitamin D status (serum 25(OH)D below 50 nmol/L or 20 ng/mL) impairs calcium absorption, leading to secondary hyperparathyroidism and progressive bone demineralization."
+  },
+  {
+    "id": "efsa-omega3-fatty-acids",
+    "title": "Long-Chain Omega-3 Fatty Acids (EPA and DHA) Recommendations",
+    "source": "European Food Safety Authority (EFSA)",
+    "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1461",
+    "category": "micronutrients",
+    "content": "EFSA recommends a daily intake of 250 mg of eicosapentaenoic acid (EPA) plus docosahexaenoic acid (DHA) for healthy adults to maintain normal cardiac function. Consuming one to two servings of fatty fish (such as wild salmon, mackerel, sardines, or herring) per week fulfills this requirement. Plant-based alpha-linolenic acid (ALA from flaxseed, chia, walnuts) has a low conversion efficiency to EPA (typically < 8%) and DHA (< 1%), meaning direct EPA/DHA sources or algal oil supplements are beneficial for strict vegans."
+  },
+  {
+    "id": "nova-food-classification",
+    "title": "The NOVA Food Processing Classification System",
+    "source": "Center for Epidemiological Studies in Health and Nutrition (NUPENS) / FAO",
+    "url": "https://www.fao.org/fsnforum/resources/fsn-resources/nova-classification-system-food-and-nutrition",
+    "category": "food_processing",
+    "content": "The NOVA system classifies foods into 4 groups based on the extent and purpose of industrial processing: Group 1: Unprocessed or minimally processed foods (whole plants, eggs, fresh meat, plain milk, frozen vegetables). Group 2: Processed culinary ingredients (oils, butter, sugar, salt extracted from Group 1). Group 3: Processed foods (canned fish, freshly baked artisanal bread, cheese). Group 4: Ultra-processed food and drink products (UPFs) created from industrial formulations containing colorings, emulsifiers, artificial flavors, and refined starches. High UPF consumption is independently associated with obesity, dyslipidemia, and metabolic syndrome."
+  },
+  {
+    "id": "medical-safety-disclaimer-guideline",
+    "title": "Scope of Practice and Clinical Refusal Protocol",
+    "source": "NutriMind Clinical AI Safety Specification",
+    "url": "https://nutrimind.ai/terms",
+    "category": "safety",
+    "content": "NutriMind AI is an educational nutrition informatics tool, NOT a diagnostic medical device or clinical dietitian. The AI coach must explicitly refuse: (1) Diagnosing or treating medical conditions such as diabetes, chronic kidney disease, eating disorders, or cancer. (2) Prescribing therapeutic diets (e.g. renal failure low-potassium diets or ketoacidosis management). (3) Recommending extreme caloric restrictions below 1,200 kcal/day for women or 1,500 kcal/day for men without direct physician supervision. (4) Recommending unverified or dangerous detox cleanses, water fasts over 24 hours, or prescription weight-loss medications. Always instruct users to consult their licensed physician or registered dietitian for medical questions."
+  }
+]

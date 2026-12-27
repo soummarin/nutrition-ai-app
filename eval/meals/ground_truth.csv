@@ -1,0 +1,10 @@
+meal_id,dish_name,ingredients,total_grams,total_kcal
+meal_01,Grilled Salmon with Quinoa and Asparagus,"salmon fillet;quinoa;asparagus;olive oil",380,580
+meal_02,Oatmeal with Blueberries and Greek Yogurt,"rolled oats;greek yogurt;blueberries;chia seeds",300,420
+meal_03,Chicken Caesar Salad with Croutons,"chicken breast;romaine lettuce;parmesan cheese;caesar dressing;croutons",320,490
+meal_04,Lentil Soup with Whole Wheat Bread,"brown lentils;carrots;celery;onion;olive oil;whole wheat bread",450,440
+meal_05,Tofu and Broccoli Stir Fry with Rice,"firm tofu;broccoli;bell pepper;soy sauce;sesame oil;jasmine rice",410,510
+meal_06,Scrambled Eggs on Sourdough with Avocado,"eggs;sourdough bread;avocado;butter",260,480
+meal_07,Beef and Vegetable Tagine with Couscous,"beef shank;zucchini;carrots;chickpeas;couscous;olive oil",460,650
+meal_08,Greek Salad with Feta and Kalamata Olives,"cucumber;tomatoes;red onion;feta cheese;kalamata olives;extra virgin olive oil",310,380
+
